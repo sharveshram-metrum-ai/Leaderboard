@@ -1,0 +1,8 @@
+# Model Radar - Dependencies
+# Python 3.11+ required
+
+httpx>=0.25.0
+pydantic>=2.5.0
+pyyaml>=6.0.1
+python-dateutil>=2.8.2
+rich>=13.7.0  # For console output formatting

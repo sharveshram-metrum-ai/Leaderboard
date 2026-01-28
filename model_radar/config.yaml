@@ -1,0 +1,164 @@
+# Model Radar Configuration
+# Adjust these values to tune discovery behavior
+
+# ─────────────────────────────────────────────────────────────
+# Data Source Settings
+# ─────────────────────────────────────────────────────────────
+sources:
+  huggingface:
+    enabled: true
+    base_url: "https://huggingface.co/api"
+    lookback_days: 7
+    max_models_per_fetch: 100
+    # Task types to fetch (null = all)
+    task_types:
+      - text-generation
+      - text2text-generation
+      - text-classification
+      - question-answering
+      - summarization
+      - translation
+      - conversational
+
+  github:
+    enabled: false  # Stubbed for v0
+    orgs:
+      - meta-llama
+      - mistralai
+      - NVIDIA
+      - deepseek-ai
+
+# ─────────────────────────────────────────────────────────────
+# Heuristic Filter Settings
+# ─────────────────────────────────────────────────────────────
+heuristics:
+  # Hard filters - models failing these are dropped
+  hard_filters:
+    min_downloads: 100
+    max_parameters_b: 200  # Billion parameters
+    min_parameters_b: 0.1  # 100M minimum
+    blocked_licenses:
+      - "other"
+      - "unknown"
+    allowed_task_types:
+      - text-generation
+      - text2text-generation
+      - conversational
+      - question-answering
+    # Block models with these keywords in name/tags
+    blocked_keywords:
+      - "gguf"  # We want base models, not quantized
+      - "gptq"
+      - "awq"
+      - "bnb"
+      - "4bit"
+      - "8bit"
+
+  # Soft scoring weights (0-1 scale, sum to 1.0)
+  scoring:
+    weights:
+      size_fit: 0.20      # Preference for certain size ranges
+      trend_momentum: 0.25 # Recent download/like growth
+      architecture: 0.20   # Known good architectures
+      lab_reputation: 0.20 # Trusted labs/orgs
+      license_quality: 0.15
+
+    # Labs that produce high-quality models
+    trusted_labs:
+      - meta-llama
+      - mistralai
+      - google
+      - microsoft
+      - NVIDIA
+      - deepseek-ai
+      - Qwen
+      - 01-ai
+      - bigscience
+      - EleutherAI
+      - tiiuae
+      - allenai
+
+    # Preferred architectures
+    preferred_architectures:
+      - llama
+      - mistral
+      - qwen
+      - mixtral
+      - falcon
+      - gemma
+      - phi
+      - mamba
+      - rwkv
+
+    # Ideal parameter sizes (in billions) for our hardware
+    ideal_size_ranges:
+      - min: 7
+        max: 13
+        score: 1.0
+      - min: 13
+        max: 34
+        score: 0.9
+      - min: 34
+        max: 72
+        score: 0.7
+      - min: 1
+        max: 7
+        score: 0.6
+      - min: 72
+        max: 200
+        score: 0.4
+
+# ─────────────────────────────────────────────────────────────
+# LLM Enrichment Settings
+# ─────────────────────────────────────────────────────────────
+enrichment:
+  enabled: true
+  # OpenRouter-compatible endpoint
+  llm:
+    provider: "openrouter"
+    base_url: "https://openrouter.ai/api/v1"
+    model: "anthropic/claude-3-haiku"
+    # API key loaded from environment: OPENROUTER_API_KEY
+    max_tokens: 1024
+    temperature: 0.3
+  
+  # Max models to enrich per run (to control costs)
+  max_models_to_enrich: 20
+  
+  # Minimum heuristic score to qualify for enrichment
+  min_heuristic_score: 0.4
+
+# ─────────────────────────────────────────────────────────────
+# Ranking Settings
+# ─────────────────────────────────────────────────────────────
+ranking:
+  weights:
+    heuristic_score: 0.40
+    llm_confidence: 0.35
+    hardware_relevance: 0.25
+
+  # Hardware we care about for relevance scoring
+  target_hardware:
+    - RTX6000
+    - H200
+    - B200
+
+  # Thresholds for categorization
+  thresholds:
+    benchmark: 0.75  # >= this score → benchmark
+    watch: 0.50      # >= this score → watch
+    # < watch threshold → ignore
+
+# ─────────────────────────────────────────────────────────────
+# Output Settings
+# ─────────────────────────────────────────────────────────────
+output:
+  json:
+    enabled: true
+    directory: "./output"
+    filename_pattern: "model_radar_{date}.json"
+  
+  console:
+    enabled: true
+    max_models_display: 25
+    show_ignored: false
