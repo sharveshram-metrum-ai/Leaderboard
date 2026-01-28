@@ -20,7 +20,7 @@ Usage:
 import argparse
 import logging
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -142,7 +142,8 @@ class ModelRadarPipeline:
         Returns PipelineOutput with all ranked models and stats.
         """
         self.logger.info("Starting Model Radar pipeline")
-        self.stats.run_date = datetime.utcnow()
+        # Use timezone-aware UTC datetime (replaces deprecated utcnow())
+        self.stats.run_date = datetime.now(timezone.utc)
         
         try:
             # Stage 1: Fetch models

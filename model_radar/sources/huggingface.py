@@ -7,7 +7,7 @@ Uses the HuggingFace API to discover models:
 """
 
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import httpx
@@ -97,14 +97,18 @@ class HuggingFaceFetcher:
         response.raise_for_status()
         
         models = []
-        cutoff_date = datetime.utcnow() - timedelta(days=self.lookback_days)
+        # Use timezone-aware UTC datetime to avoid comparison errors with parsed timestamps
+        cutoff_date = datetime.now(timezone.utc) - timedelta(days=self.lookback_days)
         
         for item in response.json():
             model = self._parse_model(item)
             if model:
                 # Filter by date if we have lastModified
-                if model.last_modified and model.last_modified < cutoff_date:
-                    continue
+                # Ensure both datetimes are timezone-aware for comparison
+                if model.last_modified:
+                    last_mod = _ensure_utc_aware(model.last_modified)
+                    if last_mod < cutoff_date:
+                        continue
                 models.append(model)
         
         return models
@@ -179,14 +183,27 @@ class HuggingFaceFetcher:
             return None
     
     def _parse_datetime(self, value: Optional[str]) -> Optional[datetime]:
-        """Parse ISO datetime string."""
+        """
+        Parse ISO datetime string into a timezone-aware UTC datetime.
+        
+        HuggingFace API may return timestamps with or without timezone info.
+        We normalize all timestamps to UTC-aware datetimes to prevent
+        comparison errors between offset-naive and offset-aware objects.
+        """
         if not value:
             return None
         try:
-            # Handle various ISO formats
+            # Handle various ISO formats - normalize Z suffix
             if value.endswith("Z"):
                 value = value[:-1] + "+00:00"
-            return datetime.fromisoformat(value.replace("Z", "+00:00"))
+            
+            parsed = datetime.fromisoformat(value)
+            
+            # Force UTC if tzinfo is missing (HuggingFace assumes UTC)
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            
+            return parsed
         except (ValueError, TypeError):
             return None
     
@@ -315,6 +332,20 @@ class HuggingFaceFetcher:
         downloads_score = min(downloads_7d / 100000, 1.0)  # Cap at 100k downloads
         
         return 0.3 * likes_score + 0.7 * downloads_score
+
+
+def _ensure_utc_aware(dt: Optional[datetime]) -> Optional[datetime]:
+    """
+    Ensure a datetime is UTC-aware. If naive, assume UTC.
+    
+    This helper prevents runtime errors when comparing datetimes
+    that may have mixed timezone awareness.
+    """
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 def create_fetcher(config: dict) -> HuggingFaceFetcher:

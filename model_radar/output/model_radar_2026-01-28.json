@@ -1,0 +1,1013 @@
+{
+  "metadata": {
+    "generated_at": "2026-01-28T06:09:47.272565+00:00",
+    "pipeline_version": "0.1.0"
+  },
+  "stats": {
+    "run_date": "2026-01-28T06:09:47.272565+00:00",
+    "models_fetched": 415,
+    "models_after_filter": 28,
+    "models_enriched": 20,
+    "categories": {
+      "benchmark": 0,
+      "watch": 24,
+      "ignore": 4
+    },
+    "errors": []
+  },
+  "models": {
+    "benchmark": [],
+    "watch": [
+      {
+        "model_id": "Qwen/Qwen3-0.6B",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-0.6B",
+        "parameters_b": null,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 8892658,
+        "likes": 1019,
+        "scores": {
+          "heuristic": 0.84,
+          "final": 0.686,
+          "components": {
+            "heuristic": 0.84,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-0.6B"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285847+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "parameters_b": 7.0,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 138693,
+        "likes": 644,
+        "scores": {
+          "heuristic": 0.808,
+          "final": 0.673,
+          "components": {
+            "heuristic": 0.808,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285882+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-1.7B-Base",
+        "parameters_b": 7.0,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 138018,
+        "likes": 231,
+        "scores": {
+          "heuristic": 0.802,
+          "final": 0.671,
+          "components": {
+            "heuristic": 0.802,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285902+00:00"
+      },
+      {
+        "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "source": "huggingface",
+        "author": "meta-llama",
+        "model_name": "Llama-3.1-8B-Instruct",
+        "parameters_b": 8.0,
+        "architecture": "llama",
+        "license": "llama3.1",
+        "downloads": 10230195,
+        "likes": 5332,
+        "scores": {
+          "heuristic": 0.79,
+          "final": 0.666,
+          "components": {
+            "heuristic": 0.79,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285920+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "parameters_b": 7.0,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 54238,
+        "likes": 174,
+        "scores": {
+          "heuristic": 0.772,
+          "final": 0.659,
+          "components": {
+            "heuristic": 0.772,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285936+00:00"
+      },
+      {
+        "model_id": "zai-org/GLM-4.7-Flash",
+        "source": "huggingface",
+        "author": "zai-org",
+        "model_name": "GLM-4.7-Flash",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 532168,
+        "likes": 1284,
+        "scores": {
+          "heuristic": 0.704,
+          "final": 0.632,
+          "components": {
+            "heuristic": 0.704,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/zai-org/GLM-4.7-Flash"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285953+00:00"
+      },
+      {
+        "model_id": "GadflyII/GLM-4.7-Flash-NVFP4",
+        "source": "huggingface",
+        "author": "GadflyII",
+        "model_name": "GLM-4.7-Flash-NVFP4",
+        "parameters_b": 30.0,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 178758,
+        "likes": 47,
+        "scores": {
+          "heuristic": 0.703,
+          "final": 0.631,
+          "components": {
+            "heuristic": 0.703,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/GadflyII/GLM-4.7-Flash-NVFP4"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285970+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-0.6B-Base",
+        "parameters_b": null,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 72500,
+        "likes": 128,
+        "scores": {
+          "heuristic": 0.677,
+          "final": 0.621,
+          "components": {
+            "heuristic": 0.677,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285984+00:00"
+      },
+      {
+        "model_id": "openai/gpt-oss-120b",
+        "source": "huggingface",
+        "author": "openai",
+        "model_name": "gpt-oss-120b",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 3017605,
+        "likes": 4394,
+        "scores": {
+          "heuristic": 0.671,
+          "final": 0.618,
+          "components": {
+            "heuristic": 0.671,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/openai/gpt-oss-120b"
+        },
+        "discovered_at": "2026-01-28T06:09:51.285998+00:00"
+      },
+      {
+        "model_id": "openai/gpt-oss-20b",
+        "source": "huggingface",
+        "author": "openai",
+        "model_name": "gpt-oss-20b",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 6679357,
+        "likes": 4253,
+        "scores": {
+          "heuristic": 0.669,
+          "final": 0.618,
+          "components": {
+            "heuristic": 0.669,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/openai/gpt-oss-20b"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286013+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "parameters_b": null,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 33514,
+        "likes": 82,
+        "scores": {
+          "heuristic": 0.663,
+          "final": 0.615,
+          "components": {
+            "heuristic": 0.663,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286177+00:00"
+      },
+      {
+        "model_id": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+        "source": "huggingface",
+        "author": "Qwen",
+        "model_name": "Qwen3-TTS-Tokenizer-12Hz",
+        "parameters_b": null,
+        "architecture": "qwen",
+        "license": "apache-2.0",
+        "downloads": 19536,
+        "likes": 32,
+        "scores": {
+          "heuristic": 0.657,
+          "final": 0.613,
+          "components": {
+            "heuristic": 0.657,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Qwen/Qwen3-TTS-Tokenizer-12Hz"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286200+00:00"
+      },
+      {
+        "model_id": "deepseek-ai/DeepSeek-V3.2",
+        "source": "huggingface",
+        "author": "deepseek-ai",
+        "model_name": "DeepSeek-V3.2",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 229072,
+        "likes": 1184,
+        "scores": {
+          "heuristic": 0.648,
+          "final": 0.609,
+          "components": {
+            "heuristic": 0.648,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286216+00:00"
+      },
+      {
+        "model_id": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+        "source": "huggingface",
+        "author": "ByteDance-Seed",
+        "model_name": "Stable-DiffCoder-8B-Instruct",
+        "parameters_b": 8.0,
+        "architecture": "llama",
+        "license": "mit",
+        "downloads": 399,
+        "likes": 73,
+        "scores": {
+          "heuristic": 0.631,
+          "final": 0.602,
+          "components": {
+            "heuristic": 0.631,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286255+00:00"
+      },
+      {
+        "model_id": "TheDrummer/Rocinante-X-12B-v1",
+        "source": "huggingface",
+        "author": "TheDrummer",
+        "model_name": "Rocinante-X-12B-v1",
+        "parameters_b": 12.0,
+        "architecture": "mistral",
+        "license": null,
+        "downloads": 152,
+        "likes": 26,
+        "scores": {
+          "heuristic": 0.405,
+          "final": 0.587,
+          "components": {
+            "heuristic": 0.405,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 1.0
+          }
+        },
+        "category": "watch",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/TheDrummer/Rocinante-X-12B-v1"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286434+00:00"
+      },
+      {
+        "model_id": "zai-org/GLM-4.7",
+        "source": "huggingface",
+        "author": "zai-org",
+        "model_name": "GLM-4.7",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 65249,
+        "likes": 1826,
+        "scores": {
+          "heuristic": 0.56,
+          "final": 0.574,
+          "components": {
+            "heuristic": 0.56,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/zai-org/GLM-4.7"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286274+00:00"
+      },
+      {
+        "model_id": "Kijai/WanVideo_comfy",
+        "source": "huggingface",
+        "author": "Kijai",
+        "model_name": "WanVideo_comfy",
+        "parameters_b": 3.0,
+        "architecture": null,
+        "license": null,
+        "downloads": 7092986,
+        "likes": 2045,
+        "scores": {
+          "heuristic": 0.551,
+          "final": 0.57,
+          "components": {
+            "heuristic": 0.551,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Kijai/WanVideo_comfy"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286289+00:00"
+      },
+      {
+        "model_id": "openbmb/AgentCPM-Explore",
+        "source": "huggingface",
+        "author": "openbmb",
+        "model_name": "AgentCPM-Explore",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 3358,
+        "likes": 400,
+        "scores": {
+          "heuristic": 0.537,
+          "final": 0.565,
+          "components": {
+            "heuristic": 0.537,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/openbmb/AgentCPM-Explore"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286305+00:00"
+      },
+      {
+        "model_id": "Alibaba-Apsara/DASD-4B-Thinking",
+        "source": "huggingface",
+        "author": "Alibaba-Apsara",
+        "model_name": "DASD-4B-Thinking",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 2093,
+        "likes": 174,
+        "scores": {
+          "heuristic": 0.533,
+          "final": 0.563,
+          "components": {
+            "heuristic": 0.533,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/Alibaba-Apsara/DASD-4B-Thinking"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286320+00:00"
+      },
+      {
+        "model_id": "yrshi/AutoRefine-Qwen2.5-7B-Base",
+        "source": "huggingface",
+        "author": "yrshi",
+        "model_name": "AutoRefine-Qwen2.5-7B-Base",
+        "parameters_b": 7.0,
+        "architecture": "qwen",
+        "license": "cc-by-sa-4.0",
+        "downloads": 128,
+        "likes": 1,
+        "scores": {
+          "heuristic": 0.345,
+          "final": 0.563,
+          "components": {
+            "heuristic": 0.345,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 1.0
+          }
+        },
+        "category": "watch",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/yrshi/AutoRefine-Qwen2.5-7B-Base"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286447+00:00"
+      },
+      {
+        "model_id": "cerebras/GLM-4.7-Flash-REAP-23B-A3B",
+        "source": "huggingface",
+        "author": "cerebras",
+        "model_name": "GLM-4.7-Flash-REAP-23B-A3B",
+        "parameters_b": 3.0,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 3439,
+        "likes": 40,
+        "scores": {
+          "heuristic": 0.532,
+          "final": 0.563,
+          "components": {
+            "heuristic": 0.532,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/cerebras/GLM-4.7-Flash-REAP-23B-A3B"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286334+00:00"
+      },
+      {
+        "model_id": "microsoft/OptiMind-SFT",
+        "source": "huggingface",
+        "author": "microsoft",
+        "model_name": "OptiMind-SFT",
+        "parameters_b": null,
+        "architecture": "opt",
+        "license": "mit",
+        "downloads": 1313,
+        "likes": 82,
+        "scores": {
+          "heuristic": 0.532,
+          "final": 0.563,
+          "components": {
+            "heuristic": 0.532,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.7
+          }
+        },
+        "category": "watch",
+        "enrichment": {
+          "summary": "This is a mock summary for testing purposes.",
+          "use_cases": [
+            "general text generation",
+            "chat"
+          ],
+          "hardware_fit": [
+            "RTX6000"
+          ],
+          "inference_stacks": [
+            "vLLM"
+          ],
+          "benchmark_priority": "medium"
+        },
+        "urls": {
+          "huggingface": "https://huggingface.co/microsoft/OptiMind-SFT"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286348+00:00"
+      },
+      {
+        "model_id": "kong3125/Qwen2.5-MATH-1.5B-BASE-RLOO-EP3-LR2e06",
+        "source": "huggingface",
+        "author": "kong3125",
+        "model_name": "Qwen2.5-MATH-1.5B-BASE-RLOO-EP3-LR2e06",
+        "parameters_b": 1.5,
+        "architecture": "qwen",
+        "license": null,
+        "downloads": 442,
+        "likes": 0,
+        "scores": {
+          "heuristic": 0.265,
+          "final": 0.531,
+          "components": {
+            "heuristic": 0.265,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 1.0
+          }
+        },
+        "category": "watch",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/kong3125/Qwen2.5-MATH-1.5B-BASE-RLOO-EP3-LR2e06"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286460+00:00"
+      },
+      {
+        "model_id": "huihui-ai/Huihui-GLM-4.7-Flash-abliterated",
+        "source": "huggingface",
+        "author": "huihui-ai",
+        "model_name": "Huihui-GLM-4.7-Flash-abliterated",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 2387,
+        "likes": 54,
+        "scores": {
+          "heuristic": 0.512,
+          "final": 0.505,
+          "components": {
+            "heuristic": 0.512,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.5
+          }
+        },
+        "category": "watch",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/huihui-ai/Huihui-GLM-4.7-Flash-abliterated"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286367+00:00"
+      }
+    ],
+    "ignore": [
+      {
+        "model_id": "kyutai/pocket-tts",
+        "source": "huggingface",
+        "author": "kyutai",
+        "model_name": "pocket-tts",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "cc-by-4.0",
+        "downloads": 45481,
+        "likes": 484,
+        "scores": {
+          "heuristic": 0.438,
+          "final": 0.475,
+          "components": {
+            "heuristic": 0.438,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.5
+          }
+        },
+        "category": "ignore",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/kyutai/pocket-tts"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286382+00:00"
+      },
+      {
+        "model_id": "openbmb/AgentCPM-Report",
+        "source": "huggingface",
+        "author": "openbmb",
+        "model_name": "AgentCPM-Report",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 960,
+        "likes": 272,
+        "scores": {
+          "heuristic": 0.434,
+          "final": 0.474,
+          "components": {
+            "heuristic": 0.434,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.5
+          }
+        },
+        "category": "ignore",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/openbmb/AgentCPM-Report"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286396+00:00"
+      },
+      {
+        "model_id": "meituan-longcat/LongCat-Flash-Thinking-2601",
+        "source": "huggingface",
+        "author": "meituan-longcat",
+        "model_name": "LongCat-Flash-Thinking-2601",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "mit",
+        "downloads": 4486,
+        "likes": 95,
+        "scores": {
+          "heuristic": 0.433,
+          "final": 0.473,
+          "components": {
+            "heuristic": 0.433,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.5
+          }
+        },
+        "category": "ignore",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286408+00:00"
+      },
+      {
+        "model_id": "Overworld/Waypoint-1-Small",
+        "source": "huggingface",
+        "author": "Overworld",
+        "model_name": "Waypoint-1-Small",
+        "parameters_b": null,
+        "architecture": null,
+        "license": "apache-2.0",
+        "downloads": 857,
+        "likes": 98,
+        "scores": {
+          "heuristic": 0.432,
+          "final": 0.473,
+          "components": {
+            "heuristic": 0.432,
+            "llm_confidence": 0.5,
+            "hardware_relevance": 0.5
+          }
+        },
+        "category": "ignore",
+        "enrichment": null,
+        "urls": {
+          "huggingface": "https://huggingface.co/Overworld/Waypoint-1-Small"
+        },
+        "discovered_at": "2026-01-28T06:09:51.286420+00:00"
+      }
+    ]
+  }
+}

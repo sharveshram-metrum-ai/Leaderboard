@@ -3,15 +3,105 @@ scoring.py - Soft scoring rules for models that passed hard filters.
 
 Soft scoring assigns a 0-1 score based on multiple weighted factors.
 Higher scores indicate more interesting models for benchmarking.
+
+Key scoring considerations:
+- Novelty bonus: New architectures, MoE models, large capability jumps
+- Redundancy penalty: Incremental finetunes of well-known baselines
+- Size-based adjustments: Prefer significant models over small incremental releases
 """
 
 import logging
 import math
+import re
 from typing import Optional
 
 from schemas import FilteredModel, HeuristicScores, RawModelData
 
 logger = logging.getLogger(__name__)
+
+
+# ─────────────────────────────────────────────────────────────
+# Known Baseline Patterns for Redundancy Detection
+# ─────────────────────────────────────────────────────────────
+
+# Well-known model families where incremental finetunes are common.
+# Pattern format: (regex_pattern, base_name_for_logging)
+# These models are valuable but over-represented - minor variants get penalized.
+KNOWN_BASELINE_PATTERNS = [
+    (r"llama[-_]?3\.?1?", "llama-3"),
+    (r"llama[-_]?2", "llama-2"),
+    (r"mistral[-_]?v?0?\.?[123]?", "mistral"),
+    (r"mixtral", "mixtral"),
+    (r"qwen[-_]?2\.?5?", "qwen2"),
+    (r"qwen[-_]?1\.?5?", "qwen1.5"),
+    (r"phi[-_]?[34]", "phi"),
+    (r"gemma[-_]?[12]?", "gemma"),
+]
+
+# Indicators that a model is a finetune/variant rather than a new base model
+FINETUNE_INDICATORS = [
+    "instruct", "chat", "dpo", "rlhf", "sft", "aligned",
+    "uncensored", "abliterated", "gguf", "gptq", "awq", "exl2",
+    "fp16", "bf16", "int8", "int4", "quantized",
+]
+
+# Indicators of genuine novelty that should boost scores
+NOVELTY_INDICATORS = [
+    "moe", "mixture-of-experts", "sparse",  # MoE architectures
+    "mamba", "rwkv", "ssm", "state-space",  # Novel architectures
+    "multimodal", "vision", "vlm",  # Multimodal capabilities
+    "long-context", "128k", "256k", "1m",  # Long context innovations
+]
+
+
+def _is_known_baseline_variant(model_id: str, tags: list[str]) -> tuple[bool, Optional[str]]:
+    """
+    Check if a model is an incremental variant of a known baseline.
+    
+    Returns (is_variant, baseline_name) tuple.
+    Variants are finetunes, quantizations, or minor modifications of
+    well-established model families (Llama-3, Mixtral, Qwen2, etc.).
+    """
+    search_text = model_id.lower() + " " + " ".join(t.lower() for t in tags)
+    
+    for pattern, base_name in KNOWN_BASELINE_PATTERNS:
+        if re.search(pattern, search_text):
+            # Check for finetune indicators to confirm it's a variant
+            for indicator in FINETUNE_INDICATORS:
+                if indicator in search_text:
+                    return True, base_name
+            # Even without finetune indicators, if it matches a known pattern
+            # and isn't from the original author, it's likely a variant
+            return True, base_name
+    
+    return False, None
+
+
+def _has_novelty_indicators(model_id: str, tags: list[str], architecture: Optional[str]) -> bool:
+    """
+    Check if model shows signs of genuine novelty.
+    
+    Novelty indicators include: MoE architecture, new architecture types,
+    multimodal capabilities, or significant context length improvements.
+    """
+    search_text = model_id.lower() + " " + " ".join(t.lower() for t in tags)
+    if architecture:
+        search_text += " " + architecture.lower()
+    
+    for indicator in NOVELTY_INDICATORS:
+        if indicator in search_text:
+            return True
+    
+    return False
+
+
+def _is_moe_model(model_id: str, tags: list[str], architecture: Optional[str]) -> bool:
+    """Check if model is a Mixture-of-Experts architecture."""
+    search_text = model_id.lower() + " " + " ".join(t.lower() for t in tags)
+    if architecture:
+        search_text += " " + architecture.lower()
+    
+    return any(ind in search_text for ind in ["moe", "mixtral", "mixture", "sparse"])
 
 
 class SoftScorer:
@@ -24,7 +114,24 @@ class SoftScorer:
     - Architecture: Preference for known good architectures
     - Lab reputation: Trust in the model author/organization
     - License quality: Preference for permissive licenses
+    
+    Post-scoring adjustments:
+    - Novelty bonus: Boost for MoE, new architectures, large models (>=30B)
+    - Redundancy penalty: Reduce score for incremental finetunes of known baselines
     """
+    
+    # Penalty applied to incremental variants of known baselines (e.g., llama-3.1 finetunes)
+    # This reduces benchmark priority but doesn't fully discard models
+    BASELINE_VARIANT_PENALTY = 0.12
+    
+    # Bonus for models showing genuine novelty (MoE, new architectures)
+    NOVELTY_BONUS = 0.08
+    
+    # Bonus for large capability jumps (>=30B parameters)
+    LARGE_MODEL_BONUS = 0.05
+    
+    # Penalty for small incremental releases (<10B) without novelty
+    SMALL_INCREMENTAL_PENALTY = 0.06
     
     def __init__(
         self,
@@ -78,6 +185,11 @@ class SoftScorer:
         Compute soft scores for a model.
         
         Returns a FilteredModel with scores attached.
+        
+        Applies post-hoc adjustments:
+        - Novelty bonus for MoE, new architectures, large models
+        - Redundancy penalty for incremental variants of known baselines
+        - Small model penalty for <10B incremental releases
         """
         scores = HeuristicScores(
             size_fit=self._score_size_fit(model),
@@ -87,7 +199,7 @@ class SoftScorer:
             license_quality=self._score_license_quality(model),
         )
         
-        # Calculate weighted total
+        # Calculate base weighted total
         weighted_score = (
             scores.size_fit * self.weights["size_fit"] +
             scores.trend_momentum * self.weights["trend_momentum"] +
@@ -96,12 +208,64 @@ class SoftScorer:
             scores.license_quality * self.weights["license_quality"]
         )
         
+        # Apply novelty/redundancy adjustments
+        weighted_score = self._apply_novelty_adjustments(model, weighted_score)
+        
         return FilteredModel(
             raw=model,
             passed_hard_filters=True,
             heuristic_scores=scores,
             heuristic_score_weighted=weighted_score,
         )
+    
+    def _apply_novelty_adjustments(self, model: RawModelData, base_score: float) -> float:
+        """
+        Apply novelty bonuses and redundancy penalties to the base score.
+        
+        This improves benchmark selection quality by:
+        - Boosting genuinely novel models (MoE, new architectures, large capability jumps)
+        - Penalizing incremental finetunes of well-known baselines
+        - Penalizing small (<10B) incremental releases without novelty
+        
+        Adjustments are capped to keep final score in [0, 1] range.
+        """
+        adjusted_score = base_score
+        params_b = model.parameters_billions
+        
+        # Check for novelty indicators
+        has_novelty = _has_novelty_indicators(model.model_id, model.tags, model.architecture)
+        is_moe = _is_moe_model(model.model_id, model.tags, model.architecture)
+        is_variant, baseline_name = _is_known_baseline_variant(model.model_id, model.tags)
+        
+        # BONUS: MoE or novel architecture
+        if is_moe or has_novelty:
+            adjusted_score += self.NOVELTY_BONUS
+            logger.debug(f"{model.model_id}: +{self.NOVELTY_BONUS:.2f} novelty bonus")
+        
+        # BONUS: Large capability jump (>=30B) - represents meaningful scale
+        if params_b is not None and params_b >= 30:
+            adjusted_score += self.LARGE_MODEL_BONUS
+            logger.debug(f"{model.model_id}: +{self.LARGE_MODEL_BONUS:.2f} large model bonus")
+        
+        # PENALTY: Incremental variant of known baseline (unless novel)
+        if is_variant and not has_novelty:
+            adjusted_score -= self.BASELINE_VARIANT_PENALTY
+            logger.debug(
+                f"{model.model_id}: -{self.BASELINE_VARIANT_PENALTY:.2f} "
+                f"baseline variant penalty ({baseline_name})"
+            )
+        
+        # PENALTY: Small (<10B) incremental release without novelty
+        # These are common finetunes that add little benchmark value
+        if params_b is not None and params_b < 10 and is_variant and not has_novelty:
+            adjusted_score -= self.SMALL_INCREMENTAL_PENALTY
+            logger.debug(
+                f"{model.model_id}: -{self.SMALL_INCREMENTAL_PENALTY:.2f} "
+                f"small incremental penalty"
+            )
+        
+        # Clamp to valid range [0, 1]
+        return max(0.0, min(1.0, adjusted_score))
     
     def _score_size_fit(self, model: RawModelData) -> float:
         """Score based on parameter count fitting our hardware."""

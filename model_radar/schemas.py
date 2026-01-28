@@ -4,11 +4,20 @@ schemas.py - Pydantic models for the Model Radar pipeline.
 All data flowing through the pipeline is strongly typed.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
 from pydantic import BaseModel, Field
+
+
+def _utc_now() -> datetime:
+    """Return current UTC time as timezone-aware datetime.
+    
+    Replaces deprecated datetime.utcnow() which returns naive datetimes.
+    All timestamps in the pipeline should be timezone-aware UTC.
+    """
+    return datetime.now(timezone.utc)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -71,10 +80,10 @@ class RawModelData(BaseModel):
     parameter_count: Optional[int] = None  # Raw count, not billions
     architecture: Optional[str] = None
     
-    # Timestamps
+    # Timestamps (all timezone-aware UTC)
     created_at: Optional[datetime] = None
     last_modified: Optional[datetime] = None
-    fetched_at: datetime = Field(default_factory=datetime.utcnow)
+    fetched_at: datetime = Field(default_factory=_utc_now)
     
     # Raw config if available
     config: Optional[dict] = None
@@ -231,8 +240,8 @@ class RankedModel(BaseModel):
     inference_stacks: list[str] = Field(default_factory=list)
     benchmark_priority: Optional[BenchmarkPriority] = None
     
-    # Metadata
-    discovered_at: datetime = Field(default_factory=datetime.utcnow)
+    # Metadata (timezone-aware UTC)
+    discovered_at: datetime = Field(default_factory=_utc_now)
     huggingface_url: Optional[str] = None
 
 
@@ -242,7 +251,7 @@ class RankedModel(BaseModel):
 
 class PipelineStats(BaseModel):
     """Statistics from a pipeline run."""
-    run_date: datetime = Field(default_factory=datetime.utcnow)
+    run_date: datetime = Field(default_factory=_utc_now)
     models_fetched: int = 0
     models_after_hard_filter: int = 0
     models_enriched: int = 0
